@@ -1,0 +1,1 @@
+Write a Zod schema in TypeScript for the response of GET /users/{id}. The response has id (number), email (string) and name (string).

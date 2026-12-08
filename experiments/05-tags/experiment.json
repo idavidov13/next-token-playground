@@ -1,0 +1,70 @@
+{
+  "tab": "Tags",
+  "area": "UI test",
+  "title": "Does the test get a tag?",
+  "cursor": "test('user can log in', ▍",
+  "question": "The scaffold selects what runs by tag, so a test with no tag never runs in the smoke or regression job. The model has written the title. Does a tag come next, or the test body?",
+  "rule": [
+    "**No Tags on Describe**: never on `test.describe()`.",
+    "**No Multiple Tags**: exactly one of `@smoke`, `@sanity`, `@regression`, `@e2e`, `@api`, `@destructive`; never `@functional`. `@destructive` alone when shared state (locale, roles, settings) is mutated, not for own-data cleanup."
+  ],
+  "source": "agentic-playwright a5c51b2, AGENTS.md",
+  "hook": "no-missing-tag, no-multiple-tags, no-functional-tag, no-unknown-tag, no-tags-on-describe",
+  "thinking": "The user wants a Playwright login test.",
+  "right": "tag",
+  "wrong": "^async$",
+  "right_label": "a tag",
+  "wrong_label": "no tag, straight to the body",
+  "contexts": [
+    {
+      "name": "Only the task",
+      "parts": [
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code",
+      "parts": [
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code + scaffold rules",
+      "parts": [
+        "rules",
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + scaffold rules",
+      "parts": [
+        "rules",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + good example",
+      "parts": [
+        "good",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code + a clearer rule (not from the scaffold)",
+      "parts": [
+        "strict",
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + a clearer rule (not from the scaffold)",
+      "parts": [
+        "strict",
+        "task"
+      ]
+    }
+  ]
+}

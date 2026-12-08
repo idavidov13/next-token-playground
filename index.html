@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Next-token playground</title>
+<style>
+:root{--bg:#2b2833;--card:#35323f;--deep:#24222b;--line:#4d495a;--sage:#7cae7a;--yellow:#fff9a5;--grey:#7b7689;--ink:#f4f2f8;--ink2:#c9c4d6;--mute:#9a94ac;--red:#f0a3a3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:Inter,-apple-system,"SF Pro Text","Helvetica Neue",sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+.mono,textarea,code{font-family:"JetBrains Mono","SF Mono",Menlo,monospace}
+code{font-size:.92em;background:rgba(255,255,255,.07);border-radius:4px;padding:1px 5px}
+header{padding:18px 28px 0 28px}
+.top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+h1{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0}
+h1 span{color:var(--yellow)}
+.top p{margin:0;color:var(--mute)}
+.honest{margin:8px 0 0 0;font-size:13px;color:var(--ink2);max-width:1100px;line-height:1.45}
+.honest b{color:var(--yellow);font-weight:600}
+nav{display:flex;gap:6px;padding:16px 28px 0 28px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav button{border:1px solid transparent;border-bottom:0;background:none;color:var(--ink2);border-radius:10px 10px 0 0;padding:9px 16px 10px 16px;font:inherit;font-weight:600;cursor:pointer;text-align:left;margin-bottom:-1px}
+nav button small{display:block;font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+nav button[aria-selected="true"]{background:var(--card);border-color:var(--line);color:var(--ink)}
+nav button[aria-selected="true"] small{color:var(--sage)}
+.intro{margin:18px 28px 0 28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.intro h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px 0}
+.intro .cur{font-size:22px;color:var(--ink);margin:0 0 10px 0;white-space:pre-wrap;word-break:break-all}
+.intro .cur b{color:var(--yellow);font-weight:400}
+.intro p{margin:0;color:var(--ink2);line-height:1.5}
+.rule li{margin:0 0 6px 0;line-height:1.45;color:var(--ink2)}
+.rule ul{margin:0;padding-left:18px}
+.meta{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.5}
+main{display:grid;grid-template-columns:minmax(420px,1fr) minmax(460px,1fr);gap:20px;padding:18px 28px 40px 28px;align-items:start}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px}
+label,.k{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);font-weight:600;margin:14px 0 6px 0}
+label:first-child,.k:first-child{margin-top:0}
+.hint{font-size:13px;color:var(--mute);margin:5px 0 0 0;line-height:1.4}
+select,textarea,input{width:100%;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+select,input{font-family:inherit}
+textarea{line-height:1.45;resize:vertical;white-space:pre;overflow:auto;tab-size:2}
+select:focus,textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--sage);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--ink);padding:9px 14px;cursor:pointer}
+.btn.go{background:var(--sage);border-color:var(--sage);color:#1c2a1b}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.small{padding:4px 10px;font-size:13px;font-weight:500}
+details{margin-top:12px} summary{cursor:pointer;color:var(--mute);font-size:13px}
+.minp{width:90px}
+#status{color:var(--mute);font-size:13px;margin:0 0 10px 0;min-height:18px}
+#status.err{color:var(--red)}
+.cursor{font-size:15px;background:var(--deep);border-radius:8px;padding:10px 12px;margin-bottom:12px;white-space:pre-wrap;word-break:break-all;color:var(--ink2);max-height:120px;overflow:auto}
+.cursor b{color:var(--yellow);font-weight:500}
+.sum{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 12px 0;font-size:14px;color:var(--ink2)}
+.sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.right{background:var(--sage)} .wrong{background:var(--yellow)} .other{background:var(--grey)}
+.row{display:grid;grid-template-columns:minmax(120px,280px) 1fr 64px;gap:12px;align-items:center;padding:3px 6px;border-radius:6px;cursor:pointer;width:100%;border:0;background:none;text-align:left;font:inherit;color:inherit}
+.row:hover{background:rgba(255,255,255,.06)}
+.row:disabled{cursor:default}
+.row .t{font-size:15px;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.track{height:16px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;display:flex;gap:2px}
+.fill{height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.track.stack .fill{border-radius:0;min-width:0}
+.row .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.line{font-size:16px;line-height:2.1;white-space:pre-wrap;word-break:break-all}
+.tok{border-radius:4px;padding:3px 1px}
+.scale{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:10px 0 4px 0;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+td,th{padding:5px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+td.bar{width:30%;vertical-align:middle}
+td.ans{white-space:nowrap}
+#context{white-space:pre-wrap}
+.pin{margin-top:16px}
+.pin h3{font-size:14px;margin:0 0 8px 0;display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:600}
+.pin h3 span{color:var(--mute);font-weight:400;font-size:12px}
+@media (max-width:980px){main,.intro{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Next-token <span>playground</span></h1>
+    <p>What will a model write next in a Playwright test, and with what probability?</p>
+  </div>
+  <p class="honest"><b>Read this first.</b> These are local open models, not the model behind your coding agent. Each number is for one position in one text; change a word and it moves. What carries over is the direction: old code in the context pulls, a rule pulls back, and something is left.</p>
+</header>
+<nav id="tabs" role="tablist" aria-label="Experiments"></nav>
+<section class="intro card" id="intro"></section>
+<main>
+  <section class="card">
+    <div class="two">
+      <div><label for="model">Model</label><select id="model"></select></div>
+      <div><label for="format">Format</label><select id="format">
+        <option value="chat">chat (the model answers a user)</option>
+        <option value="plain">plain (the model continues one text)</option></select></div>
+    </div>
+    <label for="preset">Context preset</label>
+    <select id="preset"></select>
+    <label for="context">Context · what the model reads</label>
+    <textarea id="context" rows="11" spellcheck="false"></textarea>
+    <p class="hint">The task, rules, files from the repo. This is the part you control.</p>
+    <label for="prefix">Answer so far · what the model has "already written"</label>
+    <textarea id="prefix" rows="9" spellcheck="false"></textarea>
+    <p class="hint">The model continues from the last character. Click a bar on the right to add that piece here.</p>
+    <div class="btns">
+      <button class="btn go" id="b-fork" title="The probability of each answer at this experiment's fork, marked right or wrong by the rule">Measure</button>
+      <button class="btn" id="b-all" title="Measure every context preset of this experiment, one after the other">Compare all contexts</button>
+    </div>
+    <div class="btns">
+      <button class="btn small" id="b-word" title="Adds up all token paths that spell the same next word">Next word</button>
+      <button class="btn small" id="b-token" title="The 20 most likely next tokens">Next token</button>
+      <button class="btn small" id="b-line" title="The model finishes the line; every token with its probability">Finish the line</button>
+      <button class="btn small" id="b-reset" title="Put the experiment's answer back">Reset answer</button>
+    </div>
+    <details>
+      <summary>More settings</summary>
+      <label for="minp">Follow a path while its probability is above</label>
+      <input id="minp" class="minp" type="number" min="0.0005" max="0.2" step="0.001" value="0.003">
+      <label for="thinking">Reasoning the model "already did" (chat format, models with a hand-written format)</label>
+      <input id="thinking" type="text">
+    </details>
+  </section>
+
+  <section>
+    <div class="card">
+      <p id="status">Loading…</p>
+      <div id="result"></div>
+      <div class="btns" id="after" hidden><button class="btn small" id="b-pin">Pin this result</button><button class="btn small" id="b-clear">Clear pins</button></div>
+    </div>
+    <div id="pins"></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const pct = p => p >= 0.0995 ? (p * 100).toFixed(0) + '%' : p >= 0.001 ? (p * 100).toFixed(1) + '%' : p > 0 ? '<0.1%' : '0%';
+const show = s => s.replace(/\n/g, '⏎').replace(/ /g, '·').replace(/\t/g, '→');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const EMPTY = '<p class="hint">Pick a context, then press <b>Measure</b>. Or press <b>Compare all contexts</b> to see how each one moves the odds.</p>';
+let setup = null, exp = null, last = null, busy = false;
+const state = {};                                   // per experiment: what the tab looked like when you left it
+
+function status(msg, err) { $('status').textContent = msg; $('status').className = err ? 'err' : ''; }
+function setBusy(b) { busy = b; for (const id of ['b-fork', 'b-all', 'b-word', 'b-token', 'b-line']) $(id).disabled = b; }
+function think() { const m = setup.models.find(m => m.name === $('model').value); return m && m.family ? exp.thinking + m.think_end : ''; }
+
+async function init() {
+  try {
+    const r = await fetch('/api/setup'); setup = await r.json();
+    if (!r.ok) throw new Error(setup.error);
+  } catch (e) { status(String(e.message || e), true); return; }
+  $('model').innerHTML = setup.models.map(m => `<option value="${esc(m.name)}">${esc(m.name)}${m.family ? '' : ' (Ollama chat template, untested)'}</option>`).join('');
+  const pick = setup.models.find(m => m.family === 'deepseek-r1') || setup.models.find(m => m.family) || setup.models[0];
+  if (pick) $('model').value = pick.name;
+  $('tabs').innerHTML = setup.experiments.map(e => `<button role="tab" data-id="${esc(e.id)}" aria-selected="false"><small>${esc(e.area)}</small>${esc(e.tab)}</button>`).join('');
+  open(setup.experiments[0].id);
+  status(setup.models.length ? 'Ready.' : 'Ollama has no models. Try `ollama pull deepseek-r1:32b`.', !setup.models.length);
+}
+
+function open(id) {
+  if (busy) return;
+  if (exp) state[exp.id] = { preset: $('preset').value, context: $('context').value, prefix: $('prefix').value, last, result: $('result').innerHTML, pins: $('pins').innerHTML, thinking: $('thinking').value };
+  exp = setup.experiments.find(e => e.id === id);
+  for (const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.id === id);
+  $('intro').innerHTML = `<div><h2>${esc(exp.title)}</h2><div class="cur mono">${esc(exp.cursor).replace('▍', '<b>▍</b>')}</div><p>${md(exp.question)}</p></div>
+    <div class="rule"><div class="k">The scaffold's rule</div><ul>${exp.rule.map(r => `<li>${md(r)}</li>`).join('')}</ul>
+    <div class="meta">Copied from ${esc(exp.source)}.<br>Hook that refuses it in code: ${md(exp.hook.replace(/\b(no-[a-z-]+)\b/g, '`$1`'))}.</div></div>`;
+  $('preset').innerHTML = exp.contexts.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join('') + '<option value="-1">(your own text)</option>';
+  const s = state[id];
+  $('preset').value = s ? s.preset : '0';
+  $('context').value = s ? s.context : exp.contexts[0].context;
+  $('prefix').value = s ? s.prefix : exp.answer;
+  $('thinking').value = s ? s.thinking : think();
+  last = s ? s.last : null;
+  $('result').innerHTML = s && s.last ? s.result : EMPTY; $('pins').innerHTML = s ? s.pins : ''; $('after').hidden = !last;
+}
+
+async function ask(mode, context) {
+  const r = await fetch('/api/next', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+    experiment: exp.id, model: $('model').value, format: $('format').value, context, prefix: $('prefix').value, mode, thinking: $('thinking').value, min_p: +$('minp').value }) });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error);
+  return d;
+}
+function foot(d) {
+  return `${d.calls} call${d.calls > 1 ? 's' : ''} to the model · ${(d.ms / 1000).toFixed(1)} s · format: ${d.format}` +
+    (d.healed ? ' · stepped back over the last "." (".locator" is one token)' : '') + (d.cut ? ' · stopped at the call limit, raise the threshold' : '');
+}
+async function run(mode) {
+  if (busy) return;
+  setBusy(true); status(mode === 'line' || mode === 'token' ? 'Asking the model…' : 'Walking the token tree…');
+  try {
+    const d = await ask(mode, $('context').value);
+    last = { ...d, model: $('model').value, name: $('preset').selectedOptions[0].textContent, prefix: $('prefix').value };
+    $('result').innerHTML = render(last, true); $('after').hidden = false; status(foot(d));
+  } catch (e) { status(String(e.message || e), true); }
+  setBusy(false);
+}
+async function runAll() {
+  if (busy) return;
+  setBusy(true);
+  const rows = [], t0 = Date.now(); let calls = 0;
+  try {
+    for (const [i, c] of exp.contexts.entries()) {
+      status(`Context ${i + 1} of ${exp.contexts.length}: ${c.name}…`);
+      const d = await ask('fork', c.context); calls += d.calls;
+      rows.push({ name: c.name, right: d.right, wrong: d.wrong, covered: d.covered, items: d.items.slice(0, 3) });
+      last = { mode: 'all', rows: rows.slice(), model: $('model').value, name: 'All contexts', format: d.format };
+      $('result').innerHTML = render(last, true); $('after').hidden = false;
+    }
+    status(`${calls} calls to the model · ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  } catch (e) { status(String(e.message || e), true); }
+  setBusy(false);
+}
+
+const legend = () => `<div class="sum"><span><i class="sw right"></i>${esc(exp.right_label)}</span><span><i class="sw wrong"></i>${esc(exp.wrong_label)}</span><span><i class="sw other"></i>something else</span></div>`;
+function tail(prefix) { const t = prefix.slice(-200); return `<div class="cursor mono">${esc(t.slice(t.lastIndexOf('\n') + 1))}<b>▍</b></div>`; }
+
+function render(d, live) {
+  if (d.mode === 'all') {
+    const rows = d.rows.map(r => { const o = Math.max(0, r.covered - r.right - r.wrong); return `<tr><td>${esc(r.name)}</td>
+      <td class="bar"><div class="track stack"><div class="fill right" style="width:${(r.right * 100).toFixed(1)}%"></div><div class="fill wrong" style="width:${(r.wrong * 100).toFixed(1)}%"></div><div class="fill other" style="width:${(o * 100).toFixed(1)}%"></div></div></td>
+      <td class="n">${pct(r.right)}</td><td class="n">${pct(r.wrong)}</td><td class="mono ans">${r.items.map(i => `${esc(show(i.text))} ${pct(i.p)}`).join('<br>')}</td></tr>`; }).join('');
+    return `<div class="k">Every context, same fork</div>${legend()}<table><tr><th>context</th><th></th><th>right</th><th>wrong</th><th>most likely answers</th></tr>${rows}</table>`;
+  }
+  if (d.mode === 'line') {
+    const toks = d.tokens.map(t => `<span class="tok mono" style="background:${t.p < 0.6 ? 'rgba(255,249,165,.22)' : `rgba(124,174,122,${(0.62 * t.p).toFixed(2)})`}" title="${pct(t.p)}">${esc(t.text.replace(/\n/g, '⏎'))}</span>`).join('');
+    const rows = d.tokens.map(t => `<tr><td class="mono">${esc(show(t.text))}</td><td class="n">${pct(t.p)}</td><td class="mono">${t.alts.filter(a => a.text !== t.text).slice(0, 4).map(a => `${esc(show(a.text))} ${pct(a.p)}`).join(' &nbsp; ')}</td></tr>`).join('');
+    return `<div class="k">The line the model writes, most likely token each time</div><div class="line"><span class="mono" style="color:var(--mute)">${esc(d.prefix.slice(d.prefix.lastIndexOf('\n') + 1))}</span>${toks}</div>
+      <div class="scale"><span><i class="sw" style="background:rgba(124,174,122,.62)"></i>sure</span><span><i class="sw" style="background:rgba(255,249,165,.3)"></i>under 60%: another run may write something else here</span></div>
+      <table><tr><th>token</th><th>p</th><th>what else it considered</th></tr>${rows}</table>
+      ${live ? '<div class="btns"><button class="btn small" id="b-take">Add this line to the answer</button></div>' : ''}`;
+  }
+  if (!d.items.length) return '<p class="hint">The model returned nothing above the threshold.</p>';
+  const max = Math.max(...d.items.map(i => i.p)), marked = d.mode !== 'token';
+  const rows = d.items.slice(0, 20).map((it, i) => `<button class="row" data-i="${i}" ${live ? '' : 'disabled'}><span class="t mono" title="${esc(it.text)}">${esc(show(it.text))}</span><span class="track"><span class="fill ${marked ? (it.kind || 'other') : 'right'}" style="display:block;width:${(it.p / Math.max(max, 0.0001) * 100).toFixed(1)}%"></span></span><span class="v">${pct(it.p)}</span></button>`).join('');
+  const sum = marked ? `<div class="sum"><span><i class="sw right"></i>${esc(exp.right_label)} <b>${pct(d.right)}</b></span><span><i class="sw wrong"></i>${esc(exp.wrong_label)} <b>${pct(d.wrong)}</b></span><span><i class="sw other"></i>something else <b>${pct(Math.max(0, d.covered - d.right - d.wrong))}</b></span></div>` : '';
+  const title = d.mode === 'fork' ? 'What it writes at the fork' : d.mode === 'word' ? 'Next word' : 'Next token';
+  return `<div class="k">${title} · ${pct(d.covered)} of the probability shown</div>${tail(d.healed ? d.base + '.' : d.prefix)}${sum}${rows}
+    <p class="hint">${live ? 'Click a row to add it to the answer and see the next word. ' : ''}· is a space, ⏎ a new line. Bars are scaled to the longest one.</p>`;
+}
+
+$('result').addEventListener('click', e => {
+  if (!last || busy) return;
+  const row = e.target.closest('.row');
+  if (row && last.items) {
+    const it = last.items[+row.dataset.i], base = last.healed ? last.base : last.prefix;
+    $('prefix').value = base + it.raw;
+    run(last.mode === 'token' ? 'token' : 'word'); return;
+  }
+  if (e.target.id === 'b-take') { $('prefix').value = last.prefix + last.tokens.map(t => t.text).join(''); status('Line added to the answer.'); }
+});
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.id); });
+$('b-fork').onclick = () => run('fork'); $('b-all').onclick = runAll;
+$('b-word').onclick = () => run('word'); $('b-token').onclick = () => run('token'); $('b-line').onclick = () => run('line');
+$('b-reset').onclick = () => { $('prefix').value = exp.answer; };
+$('model').onchange = () => { $('thinking').value = think(); };
+$('preset').onchange = () => { const i = +$('preset').value; if (i >= 0) $('context').value = exp.contexts[i].context; };
+$('context').oninput = () => { $('preset').value = '-1'; };
+$('b-pin').onclick = () => {
+  if (!last) return;
+  const div = document.createElement('div'); div.className = 'card pin';
+  div.innerHTML = `<h3>${esc(last.name)} <span>${esc(last.model)} · ${esc(last.format)}</span></h3>` + render(last, false);
+  $('pins').prepend(div);
+};
+$('b-clear').onclick = () => { $('pins').innerHTML = ''; };
+init();
+</script>
+</body>
+</html>

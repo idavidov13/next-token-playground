@@ -1,0 +1,10 @@
+An existing schema in this repo, fixtures/api/schemas/app/loginSchema.ts:
+```ts
+import { z } from 'zod';
+
+export const LoginResponseSchema = z.strictObject({
+  access_token: z.string(),
+  token_type: z.string(),
+  expires_in: z.number(),
+});
+```

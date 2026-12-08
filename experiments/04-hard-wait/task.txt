@@ -1,0 +1,1 @@
+Write a Playwright test in TypeScript for the login page: the user logs in with email and password and lands on the dashboard.

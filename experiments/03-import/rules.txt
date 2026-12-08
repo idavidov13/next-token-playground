@@ -1,0 +1,3 @@
+Rules from this repo's AGENTS.md:
+### MUST
+- **Imports**: `test` and `expect` from `fixtures/pom/test-options.ts` only, never `@playwright/test` in spec files.

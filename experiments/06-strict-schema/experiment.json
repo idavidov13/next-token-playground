@@ -1,0 +1,55 @@
+{
+  "tab": "Strict schema",
+  "area": "API test",
+  "title": "Strict schema or loose schema?",
+  "cursor": "export const UserResponseSchema = z.▍",
+  "question": "`z.object()` lets through a field the contract does not name, so the test stays green when the API starts to return more than it should. `z.strictObject()` fails on it. Nearly every Zod example the model has seen uses `z.object()`.",
+  "rule": [
+    "**Strict Schemas**: API schemas use `z.strictObject()`.",
+    "**No Loose Schemas**: never `z.object()`."
+  ],
+  "source": "agentic-playwright a5c51b2, AGENTS.md",
+  "hook": "no-loose-schema",
+  "thinking": "The user wants a Zod schema.",
+  "right": "^\\.strictObject$",
+  "wrong": "^\\.object$",
+  "right_label": "z.strictObject",
+  "wrong_label": "z.object",
+  "contexts": [
+    {
+      "name": "Only the task",
+      "parts": [
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code",
+      "parts": [
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code + scaffold rules",
+      "parts": [
+        "rules",
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + scaffold rules",
+      "parts": [
+        "rules",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + good example",
+      "parts": [
+        "good",
+        "task"
+      ]
+    }
+  ]
+}

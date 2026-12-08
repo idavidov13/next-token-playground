@@ -1,0 +1,8 @@
+```ts
+import { Locator, Page } from '@playwright/test';
+
+export class LoginPage {
+  constructor(private readonly page: Page) {}
+
+  get emailInput(): Locator {
+    return this.page

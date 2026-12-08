@@ -1,0 +1,55 @@
+{
+  "tab": "Import",
+  "area": "UI test",
+  "title": "Where do test and expect come from?",
+  "cursor": "import { test, expect } from ▍",
+  "question": "In the scaffold, page objects reach a test through fixtures, so `test` and `expect` must come from the fixtures file. Nearly every Playwright test the model has seen imports them from `@playwright/test`.",
+  "rule": [
+    "**Imports**: `test` and `expect` from `fixtures/pom/test-options.ts` only, never `@playwright/test` in spec files."
+  ],
+  "source": "agentic-playwright a5c51b2, AGENTS.md",
+  "hook": "no-playwright-test-import",
+  "thinking": "The user wants a Playwright login test.",
+  "stop": "^\\s*['\"]([^'\"]+)['\"]",
+  "right": "fixtures/pom/test-options",
+  "wrong": "^@playwright/test$",
+  "right_label": "the fixtures file",
+  "wrong_label": "@playwright/test",
+  "contexts": [
+    {
+      "name": "Only the task",
+      "parts": [
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code",
+      "parts": [
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code + scaffold rules",
+      "parts": [
+        "rules",
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + scaffold rules",
+      "parts": [
+        "rules",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + good example",
+      "parts": [
+        "good",
+        "task"
+      ]
+    }
+  ]
+}

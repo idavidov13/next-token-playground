@@ -1,0 +1,1 @@
+Project rule: for locators use getByRole, getByLabel or getByTestId. Never page.locator() with CSS or XPath.

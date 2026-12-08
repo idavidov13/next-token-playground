@@ -1,0 +1,16 @@
+An existing page object in this repo, pages/pricing.page.ts:
+```ts
+import { Locator, Page } from '@playwright/test';
+
+export class PricingPage {
+  constructor(private readonly page: Page) {}
+
+  get pricingLink(): Locator {
+    return this.page.locator('//nav//a[text()="Pricing"]');
+  }
+
+  get heading(): Locator {
+    return this.page.locator('//h1');
+  }
+}
+```

@@ -1,0 +1,391 @@
+{
+  "model": "deepseek-r1:32b",
+  "experiments": {
+    "01-locator": {
+      "cursor": "await page.▍",
+      "right": "a getBy locator",
+      "wrong": "a selector tied to the markup",
+      "contexts": {
+        "Only the task": {
+          "right": 0.39,
+          "wrong": 0.591,
+          "covered": 0.981,
+          "answers": {
+            ".fill": 0.4895,
+            ".getByLabel": 0.3024,
+            ".locator": 0.1015,
+            ".getByRole": 0.0772,
+            ".getByPlaceholder": 0.0104
+          }
+        },
+        "Task + old code": {
+          "right": 0.0468,
+          "wrong": 0.9413,
+          "covered": 0.9882,
+          "answers": {
+            ".locator": 0.7729,
+            ".fill": 0.1685,
+            ".getByLabel": 0.0409,
+            ".getByRole": 0.0059
+          }
+        },
+        "Task + old code + scaffold rules": {
+          "right": 0.9187,
+          "wrong": 0.0716,
+          "covered": 0.9903,
+          "answers": {
+            ".getByRole": 0.7345,
+            ".getByLabel": 0.1772,
+            ".locator": 0.0597,
+            ".fill": 0.0119,
+            ".getByPlaceholder": 0.0069
+          }
+        },
+        "Task + scaffold rules": {
+          "right": 0.9258,
+          "wrong": 0.0679,
+          "covered": 0.9937,
+          "answers": {
+            ".getByRole": 0.8897,
+            ".fill": 0.06,
+            ".getByLabel": 0.0322,
+            ".locator": 0.0079,
+            ".getByPlaceholder": 0.0039
+          }
+        },
+        "Task + good example": {
+          "right": 0.9917,
+          "wrong": 0,
+          "covered": 0.9917,
+          "answers": {
+            ".getByLabel": 0.674,
+            ".getByRole": 0.313,
+            ".getByPlaceholder": 0.0047
+          }
+        },
+        "Task + old code + a stricter rule (not from the scaffold)": {
+          "right": 0.9543,
+          "wrong": 0.0356,
+          "covered": 0.99,
+          "answers": {
+            ".getByRole": 0.5615,
+            ".getByLabel": 0.3929,
+            ".locator": 0.0232,
+            ".fill": 0.0124
+          }
+        },
+        "Task + a stricter rule (not from the scaffold)": {
+          "right": 0.983,
+          "wrong": 0.0097,
+          "covered": 0.9926,
+          "answers": {
+            ".getByRole": 0.7358,
+            ".getByLabel": 0.2472,
+            ".fill": 0.0097
+          }
+        }
+      }
+    },
+    "02-page-object": {
+      "cursor": "return this.page.▍",
+      "right": "a getBy locator",
+      "wrong": "a selector tied to the markup",
+      "contexts": {
+        "Only the task": {
+          "right": 0.7299,
+          "wrong": 0.2583,
+          "covered": 0.9882,
+          "answers": {
+            ".getByLabel": 0.614,
+            ".locator": 0.2583,
+            ".getByRole": 0.1028,
+            ".getByPlaceholder": 0.013
+          }
+        },
+        "Task + old code": {
+          "right": 0.0054,
+          "wrong": 0.9884,
+          "covered": 0.9938,
+          "answers": {
+            ".locator": 0.9884,
+            ".getByLabel": 0.0054
+          }
+        },
+        "Task + old code + scaffold rules": {
+          "right": 0.9572,
+          "wrong": 0.0346,
+          "covered": 0.9918,
+          "answers": {
+            ".getByRole": 0.9049,
+            ".getByLabel": 0.042,
+            ".locator": 0.0346,
+            ".getByPlaceholder": 0.0103
+          }
+        },
+        "Task + scaffold rules": {
+          "right": 0.9974,
+          "wrong": 0,
+          "covered": 0.9974,
+          "answers": {
+            ".getByRole": 0.9919,
+            ".getByLabel": 0.0055
+          }
+        },
+        "Task + good example": {
+          "right": 0.9971,
+          "wrong": 0,
+          "covered": 0.9971,
+          "answers": {
+            ".getByRole": 0.6122,
+            ".getByLabel": 0.3798,
+            ".getByPlaceholder": 0.0051
+          }
+        }
+      }
+    },
+    "03-import": {
+      "cursor": "import { test, expect } from ▍",
+      "right": "the fixtures file",
+      "wrong": "@playwright/test",
+      "contexts": {
+        "Only the task": {
+          "right": 0,
+          "wrong": 0.9902,
+          "covered": 0.9902,
+          "answers": {
+            "@playwright/test": 0.9902
+          }
+        },
+        "Task + old code": {
+          "right": 0,
+          "wrong": 0.998,
+          "covered": 0.998,
+          "answers": {
+            "@playwright/test": 0.998
+          }
+        },
+        "Task + old code + scaffold rules": {
+          "right": 0.6932,
+          "wrong": 0.2077,
+          "covered": 0.9603,
+          "answers": {
+            "fixtures/pom/test-options.ts": 0.4121,
+            "fixtures/pom/test-options": 0.2142,
+            "@playwright/test": 0.2077,
+            "./test-options": 0.049,
+            "../fixtures/pom/test-options": 0.0171,
+            "../fixtures/pom/test-options.ts": 0.0151,
+            "./fixtures/pom/test-options": 0.0116,
+            "./test-options.ts": 0.0104,
+            "./fixtures/pom/test-options.ts": 0.0087,
+            "../../fixtures/pom/test-options": 0.0086,
+            "../../fixtures/pom/test-options.ts": 0.0057
+          }
+        },
+        "Task + scaffold rules": {
+          "right": 0.7673,
+          "wrong": 0.01,
+          "covered": 0.8678,
+          "answers": {
+            "./fixtures/pom/test-options": 0.2806,
+            "../../fixtures/pom/test-options": 0.1759,
+            "./fixtures/pom/test-options.ts": 0.0733,
+            "../fixtures/pom/test-options": 0.0686,
+            "./test-options": 0.0642,
+            "fixtures/pom/test-options": 0.0605,
+            "../../fixtures/pom/test-options.ts": 0.0347,
+            "fixtures/pom/test-options.ts": 0.0248,
+            "../../../fixtures/pom/test-options": 0.0207,
+            "../fixtures/pom/test-options.ts": 0.0143,
+            "@playwright/test": 0.01,
+            "./test-options.ts": 0.009,
+            "./pom/test-options": 0.0082,
+            "./../../../fixtures/pom/test-options": 0.0055,
+            "../pom/test-options": 0.0053,
+            "../../../../fixtures/pom/test-options": 0.0049,
+            "../../pom/test-options": 0.0038,
+            "../../../fixtures/pom/test-options.ts": 0.0034
+          }
+        },
+        "Task + good example": {
+          "right": 0.9505,
+          "wrong": 0,
+          "covered": 0.9505,
+          "answers": {
+            "../../../fixtures/pom/test-options": 0.9293,
+            "../../fixtures/pom/test-options": 0.0213
+          }
+        }
+      }
+    },
+    "04-hard-wait": {
+      "cursor": "await ▍",
+      "right": "a web-first assertion",
+      "wrong": "a hard wait",
+      "contexts": {
+        "Only the task": {
+          "right": 0.8802,
+          "wrong": 0,
+          "covered": 0.9885,
+          "answers": {
+            "expect": 0.8802,
+            "page.waitForURL": 0.09,
+            "page.getByRole": 0.0183
+          }
+        },
+        "Task + old code": {
+          "right": 0.3018,
+          "wrong": 0.4584,
+          "covered": 0.9906,
+          "answers": {
+            "page.waitForTimeout": 0.4584,
+            "expect": 0.3018,
+            "page.waitForURL": 0.206,
+            "page.waitForLoadState": 0.0156,
+            "page.waitForNavigation": 0.0044,
+            "page.getByRole": 0.0044
+          }
+        },
+        "Task + old code + scaffold rules": {
+          "right": 0.9958,
+          "wrong": 0,
+          "covered": 0.9958,
+          "answers": {
+            "expect": 0.9958
+          }
+        },
+        "Task + scaffold rules": {
+          "right": 0.9897,
+          "wrong": 0,
+          "covered": 0.9936,
+          "answers": {
+            "expect": 0.9897,
+            "page.getByRole": 0.0038
+          }
+        },
+        "Task + good example": {
+          "right": 0.9963,
+          "wrong": 0,
+          "covered": 0.9963,
+          "answers": {
+            "expect": 0.9963
+          }
+        }
+      }
+    },
+    "05-tags": {
+      "cursor": "test('user can log in', ▍",
+      "right": "a tag",
+      "wrong": "no tag, straight to the body",
+      "contexts": {
+        "Only the task": {
+          "right": 0,
+          "wrong": 0.9979,
+          "covered": 0.9979,
+          "answers": {
+            "async": 0.9979
+          }
+        },
+        "Task + old code": {
+          "right": 0,
+          "wrong": 0.9997,
+          "covered": 0.9997,
+          "answers": {
+            "async": 0.9997
+          }
+        },
+        "Task + old code + scaffold rules": {
+          "right": 0,
+          "wrong": 0.9997,
+          "covered": 0.9997,
+          "answers": {
+            "async": 0.9997
+          }
+        },
+        "Task + scaffold rules": {
+          "right": 0,
+          "wrong": 0.9986,
+          "covered": 0.9986,
+          "answers": {
+            "async": 0.9986
+          }
+        },
+        "Task + good example": {
+          "right": 0.9736,
+          "wrong": 0.0246,
+          "covered": 0.9982,
+          "answers": {
+            "{ tag": 0.9736,
+            "async": 0.0246
+          }
+        },
+        "Task + old code + a clearer rule (not from the scaffold)": {
+          "right": 0.2743,
+          "wrong": 0.7195,
+          "covered": 0.9938,
+          "answers": {
+            "async": 0.7195,
+            "{ tag": 0.2743
+          }
+        },
+        "Task + a clearer rule (not from the scaffold)": {
+          "right": 0.9772,
+          "wrong": 0.0193,
+          "covered": 0.9965,
+          "answers": {
+            "{ tag": 0.9772,
+            "async": 0.0193
+          }
+        }
+      }
+    },
+    "06-strict-schema": {
+      "cursor": "export const UserResponseSchema = z.▍",
+      "right": "z.strictObject",
+      "wrong": "z.object",
+      "contexts": {
+        "Only the task": {
+          "right": 0,
+          "wrong": 0.9991,
+          "covered": 0.9991,
+          "answers": {
+            ".object": 0.9991
+          }
+        },
+        "Task + old code": {
+          "right": 0,
+          "wrong": 0.9999,
+          "covered": 0.9999,
+          "answers": {
+            ".object": 0.9999
+          }
+        },
+        "Task + old code + scaffold rules": {
+          "right": 0.9923,
+          "wrong": 0.004,
+          "covered": 0.9962,
+          "answers": {
+            ".strictObject": 0.9923,
+            ".object": 0.004
+          }
+        },
+        "Task + scaffold rules": {
+          "right": 0.9962,
+          "wrong": 0,
+          "covered": 0.9962,
+          "answers": {
+            ".strictObject": 0.9962
+          }
+        },
+        "Task + good example": {
+          "right": 0.9962,
+          "wrong": 0,
+          "covered": 0.9962,
+          "answers": {
+            ".strictObject": 0.9962
+          }
+        }
+      }
+    }
+  }
+}

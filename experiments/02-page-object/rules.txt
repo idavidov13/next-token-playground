@@ -1,0 +1,5 @@
+Rules from this repo's AGENTS.md:
+### MUST
+- **Selectors**: `getByRole()` > `getByLabel()` > `getByPlaceholder()` > `getByText()` > `getByTestId()`.
+### WON'T
+- **No XPath**.

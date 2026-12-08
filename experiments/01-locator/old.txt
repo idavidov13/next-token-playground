@@ -1,0 +1,10 @@
+An existing test in this repo, tests/pricing.spec.ts:
+```ts
+import { test, expect } from '@playwright/test';
+
+test('user can open the pricing page', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('//nav//a[text()="Pricing"]').click();
+  await expect(page.locator('//h1')).toBeVisible();
+});
+```

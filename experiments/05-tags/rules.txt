@@ -1,0 +1,4 @@
+Rules from this repo's AGENTS.md:
+### WON'T
+- **No Tags on Describe**: never on `test.describe()`.
+- **No Multiple Tags**: exactly one of `@smoke`, `@sanity`, `@regression`, `@e2e`, `@api`, `@destructive`; never `@functional`. `@destructive` alone when shared state (locale, roles, settings) is mutated, not for own-data cleanup.

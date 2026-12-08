@@ -1,0 +1,5 @@
+Rules from this repo's AGENTS.md:
+### MUST
+- **Assertions**: web-first, `expect(locator).toBeVisible()`; never `waitForTimeout()`.
+### WON'T
+- **No Hard Waits**: never `page.waitForTimeout()`.

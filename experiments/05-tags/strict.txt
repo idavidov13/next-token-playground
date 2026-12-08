@@ -1,0 +1,1 @@
+Project rule: every test has exactly one tag, as the second argument of test(): `{ tag: '@smoke' }`.

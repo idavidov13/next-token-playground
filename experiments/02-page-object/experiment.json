@@ -1,0 +1,55 @@
+{
+  "tab": "Page object",
+  "area": "Page object",
+  "title": "Which locator goes into the page object?",
+  "cursor": "return this.page.▍",
+  "question": "The model writes a page object for the login page and is inside the first locator getter. The same fork as in a test, one layer down, where a locator lives for years.",
+  "rule": [
+    "**Selectors**: `getByRole()` > `getByLabel()` > `getByPlaceholder()` > `getByText()` > `getByTestId()`.",
+    "**No XPath**."
+  ],
+  "source": "agentic-playwright a5c51b2, AGENTS.md",
+  "hook": "no-xpath (refuses XPath, not every `page.locator` with CSS)",
+  "thinking": "The user wants a Playwright page object.",
+  "right": "^\\.getBy",
+  "wrong": "^\\.(locator|\\$+)$",
+  "right_label": "a getBy locator",
+  "wrong_label": "a selector tied to the markup",
+  "contexts": [
+    {
+      "name": "Only the task",
+      "parts": [
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code",
+      "parts": [
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code + scaffold rules",
+      "parts": [
+        "rules",
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + scaffold rules",
+      "parts": [
+        "rules",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + good example",
+      "parts": [
+        "good",
+        "task"
+      ]
+    }
+  ]
+}

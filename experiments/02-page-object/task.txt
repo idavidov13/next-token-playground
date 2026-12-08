@@ -1,0 +1,1 @@
+Write a page object in TypeScript for the login page. It has an email field, a password field and a submit button.

@@ -1,0 +1,10 @@
+An existing test in this repo, tests/app/functional/pricing.spec.ts:
+```ts
+import { test, expect } from '../../../fixtures/pom/test-options';
+
+test('user can open the pricing page', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Pricing' }).click();
+  await expect(page.getByRole('heading', { name: 'Pricing' })).toBeVisible();
+});
+```

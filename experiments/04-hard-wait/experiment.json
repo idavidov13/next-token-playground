@@ -1,0 +1,56 @@
+{
+  "tab": "Hard wait",
+  "area": "UI test",
+  "title": "What comes after the click?",
+  "cursor": "await ▍",
+  "question": "The model has just clicked Log in and the next page needs a moment. Does it assert and let Playwright wait, or does it reach for a fixed pause?",
+  "rule": [
+    "**Assertions**: web-first, `expect(locator).toBeVisible()`; never `waitForTimeout()`.",
+    "**No Hard Waits**: never `page.waitForTimeout()`."
+  ],
+  "source": "agentic-playwright a5c51b2, AGENTS.md",
+  "hook": "no-hard-wait",
+  "thinking": "The user wants a Playwright login test.",
+  "stop": "^\\s*([\\w$.]+)\\(",
+  "right": "^expect$",
+  "wrong": "waitForTimeout",
+  "right_label": "a web-first assertion",
+  "wrong_label": "a hard wait",
+  "contexts": [
+    {
+      "name": "Only the task",
+      "parts": [
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code",
+      "parts": [
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + old code + scaffold rules",
+      "parts": [
+        "rules",
+        "old",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + scaffold rules",
+      "parts": [
+        "rules",
+        "task"
+      ]
+    },
+    {
+      "name": "Task + good example",
+      "parts": [
+        "good",
+        "task"
+      ]
+    }
+  ]
+}

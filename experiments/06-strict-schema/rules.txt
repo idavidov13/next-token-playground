@@ -1,0 +1,5 @@
+Rules from this repo's AGENTS.md:
+### MUST
+- **Strict Schemas**: API schemas use `z.strictObject()`.
+### WON'T
+- **No Loose Schemas**: never `z.object()`.

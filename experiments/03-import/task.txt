@@ -1,0 +1,1 @@
+Write a Playwright test in TypeScript for the login page, in tests/app/functional/login.spec.ts: the user logs in with email and password.
